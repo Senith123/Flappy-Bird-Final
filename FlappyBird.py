@@ -93,6 +93,14 @@ while run:
         if event.type == pygame.KEYDOWN:
             if event.key == pygame.K_SPACE and flying == False and game == True:
                 flying = True
+            if event.key == pygame.K_r and game == False:
+                score = 0
+                text=font.render(f"Score : {int(score)}",True,(255,255,255))
+                game = True
+                flying = True
+                pipegroup.empty()
+                flappy.rect.x = 50
+                flappy.rect.y = 225
     if pygame.sprite.groupcollide(birdgroup,pipegroup,False,False):
         game = False
     if game == True and flying == True:
